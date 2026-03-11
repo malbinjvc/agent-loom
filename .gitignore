@@ -1,0 +1,14 @@
+target/
+.bsp/
+.idea/
+.metals/
+.bloop/
+.DS_Store
+.env
+*.pem
+*.key
+project/metals.sbt
+project/project/
+project/.bloop/
+*.pdf
+*_Error_Log.md
