@@ -1,4 +1,7 @@
-FROM sbtscala/scala-sbt:eclipse-temurin-21_1.10.6_3.6.3 AS builder
+FROM eclipse-temurin:21-jdk AS builder
+RUN apt-get update && apt-get install -y curl bash && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL "https://github.com/sbt/sbt/releases/download/v1.10.6/sbt-1.10.6.tgz" | tar xz -C /opt
+ENV PATH="/opt/sbt/bin:$PATH"
 WORKDIR /app
 COPY build.sbt .
 COPY project/ project/
